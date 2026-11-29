@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drscdump"
+version = "1.0.0"
+description = "Impacket secretsdump -just-dc family over DRSUAPI only (Kerberos + RPC, no SMB/LDAP)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "rovnaki" }]
+keywords = [
+    "active-directory",
+    "dcsync",
+    "drsuapi",
+    "impacket",
+    "kerberos",
+    "penetration-testing",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Security",
+]
+dependencies = ["impacket>=0.13.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/rovnaki/drscdump"
+Repository = "https://github.com/rovnaki/drscdump"
+"Bug Tracker" = "https://github.com/rovnaki/drscdump/issues"
+
+[project.scripts]
+drscdump = "drscdump.cli:main"
+
+[tool.setuptools]
+packages = ["drscdump"]
