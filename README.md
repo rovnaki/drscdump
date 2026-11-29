@@ -114,27 +114,6 @@ and it never falls back to SMB or LDAP.
 `--no-samr` is available for single-user dumps. In that mode drscdump gets the
 domain SID from the domain controller's own account instead of from SAMR.
 
-## Tests
-
-```sh
-python3 -m venv .venv && . .venv/bin/activate
-pip install -e '.[dev]'
-
-# unit tests: no network, no lab required
-pytest tests/ -q
-
-# optional live tests against a lab domain controller
-DRSCDUMP_LAB=1 \
-DRSCDUMP_LAB_DC_IP=192.0.2.10 \
-DRSCDUMP_LAB_CCACHE=/path/to/dc.ccache \
-DRSCDUMP_LAB_TARGET='CORP.EXAMPLE/dc01$@dc01.corp.example' \
-pytest tests/ -q
-```
-
-The live tests are skipped unless all four variables are set. One of them
-blocks connections to ports 445, 389 and 636, then checks that a normal dump
-still succeeds — proof that the tool does not fall back to SMB or LDAP.
-
 ## Limitations
 
 - Needs TCP/88 and TCP/135, plus the dynamic DRS port (and SAMR for full dumps).
